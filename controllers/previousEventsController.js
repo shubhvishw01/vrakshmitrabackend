@@ -62,7 +62,7 @@ export const updatePreviousEvent = async (req, res) => {
       desc: req.body.desc,
     };
 
-    // Yadi image update ki ja rahi ho
+    // if image updateing 
     if (req.file) {
       updateData.image = "/uploads/previousEvents/" + req.file.filename;
     }

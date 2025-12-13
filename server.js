@@ -4,6 +4,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import upcomingRoutes from "./routes/upcomingRoutes.js";
 import previousEventsRoutes from "./routes/previousEventsRoutes.js";
+import authRoutes from "./routes/auth.js";
 
 const app = express();
 app.use(cors());
@@ -18,5 +19,7 @@ connectDB();
 app.use("/api/admin/upcoming", upcomingRoutes);
 app.use("/api/admin/previous", previousEventsRoutes);
 app.use("/uploads", express.static("uploads"));
+app.use("/api/auth", authRoutes);
 
-app.listen(process.env.PORT || 5000, () => console.log("Server running on port 5000"));
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log("Server running on port", PORT));
