@@ -9,7 +9,7 @@ export const addPreviousEvent = async (req, res) => {
       place,
       date,
       desc,
-      image: req.file ? "/uploads/previousEvents/" + req.file.filename : "",
+      image: req.file ? req.file.path : "", // Cloudinary URL
     });
 
     await newEvent.save();
@@ -19,7 +19,6 @@ export const addPreviousEvent = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
-
 
 // GET All Events
 export const getPreviousEvents = async (req, res) => {
@@ -31,7 +30,6 @@ export const getPreviousEvents = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
-
 
 // DELETE Event
 export const deletePreviousEvent = async (req, res) => {
@@ -50,7 +48,6 @@ export const deletePreviousEvent = async (req, res) => {
   }
 };
 
-
 // UPDATE Event
 export const updatePreviousEvent = async (req, res) => {
   try {
@@ -62,10 +59,10 @@ export const updatePreviousEvent = async (req, res) => {
       desc: req.body.desc,
     };
 
-    // if image updateing 
+    // If image is being updated
     if (req.file) {
-      updateData.image = "/uploads/previousEvents/" + req.file.filename;
-    }
+      updateData.image = req.file.path; // Cloudinary URL
+    } 
 
     const updatedEvent = await PreviousEvents.findByIdAndUpdate(id, updateData, {
       new: true,
